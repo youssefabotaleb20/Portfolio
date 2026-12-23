@@ -1,9 +1,9 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 
-const A = ['React', 'Next.js', 'React Native', 'TypeScript', 'Node.js', 'Express', 'Python', 'Django', 'FastAPI', 'PHP']
+const A = ['React', 'Next.js', 'Astro', 'TypeScript', 'Node.js', 'Express', 'Python', 'Django', 'FastAPI', 'PHP']
 const B = ['MongoDB', 'MySQL', 'Docker', 'Kubernetes', 'GitHub Actions', 'Vercel', 'Claude API', 'OpenAI API', 'Stripe', 'Playwright']
-const COLORS = ['#f6c58f', '#f39c8c', '#e283b4', '#a98bf0', '#6fa3f7', '#6fd6cf']
+const COLORS = ['#f6c58f', '#e283b4', '#a98bf0', '#6fa3f7', '#6fd6cf']
 
 function Row({ items, rev, offset }) {
   const row = items.map((t, i) => (

@@ -28,7 +28,7 @@ function Letters({ text, delay, className = '' }) {
   )
 }
 
-/* Phones and tablets: one screen with the six layers as a horizontal track
+/* Phones and tablets: one screen with the five layers as a horizontal track
    that slides along on its own, the name, one line on what I do, and both buttons
    above the fold. Nothing fades out while you are still reading it. */
 function MobileHero() {
@@ -59,7 +59,7 @@ function MobileHero() {
           Available for work · {ME.city}
         </motion.p>
 
-        {/* the six layers as a horizontal track; swipe or tap to move along */}
+        {/* the five layers as a horizontal track; swipe or tap to move along */}
         <motion.div {...fade(0.2)} className="relative -mx-5 mt-5 flex-none overflow-hidden min-[400px]:my-auto min-[400px]:pt-4" aria-live="polite">
           <LayerTrack active={active} setActive={setActive} />
         </motion.div>
@@ -70,7 +70,7 @@ function MobileHero() {
         </h1>
 
         <motion.p {...fade(1)} className="mt-4 text-[17px] leading-relaxed text-ink-2">
-          {ME.role}. I build web, mobile and cloud apps, from the first screen to the last deploy.
+          {ME.role}. I build web, cloud and AI apps, from the first screen to the last deploy.
         </motion.p>
 
         <motion.div {...fade(1.15)} className="mt-6 grid grid-cols-2 gap-3">

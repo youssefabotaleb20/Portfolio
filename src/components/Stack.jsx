@@ -13,15 +13,6 @@ export const MOTIFS = {
       <path d="M126 80h56M126 94h42M126 108h50M126 122h30" opacity=".7" />
     </g>
   ),
-  mobile: (
-    <g fill="none" stroke="currentColor" strokeWidth="1.4">
-      <rect x="88" y="26" width="64" height="124" rx="13" />
-      <path d="M110 36h20" />
-      <rect x="98" y="50" width="44" height="30" rx="5" opacity=".7" />
-      <path d="M98 94h44M98 106h30M98 118h38" opacity=".7" />
-      <circle cx="170" cy="56" r="7" opacity=".7" /><path d="M177 62l8 8" opacity=".7" />
-    </g>
-  ),
   backend: (
     <g fill="none" stroke="currentColor" strokeWidth="1.4">
       <path d="M70 60L44 88l26 28M170 60l26 28-26 28M134 48l-28 80" />
@@ -51,7 +42,7 @@ export const MOTIFS = {
   ),
 }
 
-/* The signature: six plates floating in depth. `progress` (0..1, a motion
+/* The signature: five plates floating in depth. `progress` (0..1, a motion
    value) pulls them apart; the pointer tilts the whole rig. Only transforms
    and opacity move, so it stays cheap on phones. */
 export default function Stack({ progress, size = 320, gap = 46, spread = 86, interactive = true, labels = true, active = -1, still = false, className = '' }) {
