@@ -4,7 +4,7 @@
 @import "@fontsource-variable/geist/wght.css";
 
 /* World: the full stack, seen as layers of light in a dark room.
-   Six plates (frontend to cloud) float in depth; each owns one hue, and
+   Five plates (frontend to cloud) float in depth; each owns one hue, and
    every project and skill borrows the hue of the layer it belongs to. */
 @theme {
   --color-night: #07080d;

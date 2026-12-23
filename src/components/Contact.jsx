@@ -25,7 +25,7 @@ export default function Contact() {
   const reduce = useReducedMotion()
   const [copied, setCopied] = useState(false)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] })
-  // the stack closes again: six bands of light rise behind the last headline
+  // the stack closes again: five bands of light rise behind the last headline
   const rise = LAYERS.map((_, i) => useTransform(scrollYProgress, [0.1 + i * 0.05, 0.75 + i * 0.05], ['100%', '0%'])) // eslint-disable-line react-hooks/rules-of-hooks
 
   const copy = async () => {

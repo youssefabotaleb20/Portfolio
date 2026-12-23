@@ -3,13 +3,13 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { LAYERS } from '../data/layers.js'
 import { MOTIFS } from './Stack.jsx'
 
-/* Phones: the six layers as a horizontal track. The current layer sits in the
+/* Phones: the five layers as a horizontal track. The current layer sits in the
    middle, its neighbours lean away on either side, and the row slides along
    on its own, by swipe or by tapping a card. Each card is its own flat 3D
    object (the track has perspective but no preserve-3d), so cards can
    overlap without ever cutting through each other. */
 const N = LAYERS.length
-const wrap = (d) => ((d % N) + N + Math.floor(N / 2)) % N - Math.floor(N / 2) // -3..2
+const wrap = (d) => ((d % N) + N + Math.floor(N / 2)) % N - Math.floor(N / 2) // -2..2
 
 export default function LayerTrack({ active, setActive, width = 172, height = 136, step = 118 }) {
   const reduce = useReducedMotion()
