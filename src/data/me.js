@@ -39,7 +39,7 @@ export const ME = {
   education: [
     {
       title: 'Computer Science and Engineering',
-      org:   'German University in Cairo (GUC), in progress',
+      org:   'German University in Cairo (GUC), third year of five, expected graduation summer 2029',
     },
     {
       title: 'IBM Full Stack Software Developer Professional Certificate',
