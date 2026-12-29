@@ -101,7 +101,7 @@ function Scene({ p, flip, onScreens }) {
                 loading="lazy"
                 decoding="async"
                 draggable={false}
-                className="block h-auto w-full"
+                className="frame-shot"
               />
             </motion.span>
           </motion.button>
@@ -130,7 +130,7 @@ function ConceptCard({ p, onScreens, i }) {
         <span className="frame-bar" aria-hidden="true"><i /><i /><i /></span>
         <span className="block overflow-hidden">
           <img src={p.thumb} alt={`${p.name} screenshot`} width="960" height="600" loading="lazy" decoding="async" draggable={false}
-            className="block h-auto w-full" />
+            className="frame-shot" />
         </span>
       </button>
       <div className="mt-6 flex items-baseline justify-between gap-4">
