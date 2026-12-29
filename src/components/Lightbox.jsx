@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FiX, FiChevronLeft, FiChevronRight } from 'react-icons/fi'
 
+const ARROW = 'flex h-12 w-12 items-center justify-center rounded-full bg-ink text-night transition-transform hover:scale-110'
+
 // Full-screen screenshots: arrow keys, Escape, swipe on touch screens.
 export default function Lightbox({ images, title, onClose }) {
   const [idx, setIdx] = useState(0)
@@ -67,28 +69,23 @@ export default function Lightbox({ images, title, onClose }) {
             dragElastic={0.5}
             onDragEnd={(_, info) => { if (info.offset.x < -70) go(1); else if (info.offset.x > 70) go(-1) }}
             draggable={false}
-            className="max-h-full max-w-full touch-pan-y rounded-xl border border-rule object-contain"
+            className="max-h-full max-w-full touch-pan-y border border-rule object-contain"
           />
         </AnimatePresence>
-        {multi && (
-          <>
-            <button type="button" onClick={() => go(-1)} aria-label="Previous screenshot" className="absolute left-0 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-ink text-night transition-transform hover:scale-110 md:left-2">
-              <FiChevronLeft size={22} />
-            </button>
-            <button type="button" onClick={() => go(1)} aria-label="Next screenshot" className="absolute right-0 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-ink text-night transition-transform hover:scale-110 md:right-2">
-              <FiChevronRight size={22} />
-            </button>
-          </>
-        )}
       </div>
 
       {multi && (
-        <div className="mt-4 flex justify-center gap-2" onClick={(e) => e.stopPropagation()}>
-          {images.map((_, i) => (
-            <button key={i} type="button" onClick={() => { setDir(i > idx ? 1 : -1); setIdx(i) }} aria-label={`Screenshot ${i + 1}`} aria-current={i === idx} className="flex h-6 items-center">
-              <span className={`block h-[3px] rounded-full transition-all duration-300 ${i === idx ? 'w-8 bg-glow' : 'w-3 bg-ink/30'}`} />
-            </button>
-          ))}
+        // Below the image, so the arrows never cover it.
+        <div className="mt-4 flex items-center justify-center gap-5" onClick={(e) => e.stopPropagation()}>
+          <button type="button" onClick={() => go(-1)} aria-label="Previous screenshot" className={ARROW}><FiChevronLeft size={22} /></button>
+          <div className="flex gap-2">
+            {images.map((_, i) => (
+              <button key={i} type="button" onClick={() => { setDir(i > idx ? 1 : -1); setIdx(i) }} aria-label={`Screenshot ${i + 1}`} aria-current={i === idx} className="flex h-6 items-center">
+                <span className={`block h-[3px] rounded-full transition-all duration-300 ${i === idx ? 'w-8 bg-glow' : 'w-3 bg-ink/30'}`} />
+              </button>
+            ))}
+          </div>
+          <button type="button" onClick={() => go(1)} aria-label="Next screenshot" className={ARROW}><FiChevronRight size={22} /></button>
         </div>
       )}
     </motion.div>,

@@ -44,7 +44,7 @@ function Shot({ p, onScreens }) {
     <button type="button" onClick={onScreens} aria-label={`Open ${p.name} screenshots`} className="frame relative block w-full text-left">
       <span className="frame-bar" aria-hidden="true"><i /><i /><i /></span>
       <img src={p.thumb} alt={`${p.name} screenshot`} width="960" height="600" loading="lazy" decoding="async" draggable={false}
-        className="block h-auto w-full" />
+        className="frame-shot" />
       {p.images.length > 1 && (
         <span className="absolute right-3 top-0 flex items-center gap-1.5 text-[13px] text-ink-2 h-[30px]">
           <FiMaximize2 aria-hidden="true" /> {p.images.length} screens
@@ -102,7 +102,7 @@ function Row({ p, n, color, rich, isOpen, toggle, onScreens }) {
           <span className={`display block text-[34px] transition-colors duration-300 ${isOpen ? 'display-i text-[var(--c)]' : ''}`}>{p.name}</span>
           <span className={`mt-1 block truncate text-[13.5px] text-dim transition-opacity duration-300 ${isOpen ? 'opacity-0' : ''}`}>{p.summary}</span>
         </span>
-        <span className={`h-[47px] w-[74px] flex-none overflow-hidden rounded-lg border border-rule transition-opacity duration-300 ${isOpen ? 'opacity-0' : ''}`}>
+        <span className={`h-[47px] w-[74px] flex-none overflow-hidden rounded-[2px] border border-rule transition-opacity duration-300 ${isOpen ? 'opacity-0' : ''}`}>
           <img src={p.thumb} alt="" width="960" height="600" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
         </span>
         <span aria-hidden="true" className={`flex h-9 w-9 flex-none items-center justify-center rounded-full border transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${isOpen ? 'rotate-45 border-ink' : 'border-rule'}`}>

@@ -140,6 +140,8 @@ html { scrollbar-color: #2b2c3a var(--color-night); scrollbar-width: thin; }
 .frame-bar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 14px; border-bottom: 1px solid var(--color-rule); }
 .frame-bar i { width: 8px; height: 8px; border-radius: 99px; background: rgb(243 238 230 / 0.18); }
 .frame-bar i:first-child { background: var(--c); }
+/* The margin keeps the frame's rounded corners off the screenshot. */
+.frame-shot { display: block; width: 100%; height: auto; padding: 6px; }
 
 .ghost {
   font-family: var(--font-display); font-style: italic; font-weight: 300;
