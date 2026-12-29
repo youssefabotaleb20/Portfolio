@@ -55,7 +55,8 @@ function LayerDots({ ids }) {
 
 /* One project as a scene with three depths: the outlined name drifts sideways
    far behind, the framed screenshot swings flat as it reaches the middle of
-   the screen while the image slides inside its frame, and the text rises. */
+   the screen, and the text rises. The frame has the shot's own 16:10 shape,
+   so nothing is cropped. */
 function Scene({ p, flip, onScreens }) {
   const ref = useRef(null)
   const reduce = useReducedMotion()
@@ -64,7 +65,6 @@ function Scene({ p, flip, onScreens }) {
   const dir = flip ? -1 : 1
 
   const ghostX = useTransform(scrollYProgress, [0, 1], flip ? ['-38%', '4%'] : ['4%', '-38%'])
-  const imgY = useTransform(scrollYProgress, [0.15, 0.85], ['0%', '-10.5%']) // the shot is taller than its window
   const rotateY = useTransform(scrollYProgress, [0, 0.5, 1], wide ? [dir * 20, 0, dir * -14] : [0, 0, 0])
   const rotateX = useTransform(scrollYProgress, [0, 0.45, 1], wide ? [8, 0, -6] : [20, 0, -12])
   const frameY = useTransform(scrollYProgress, [0, 1], wide ? [90, -90] : [34, -34])
@@ -93,19 +93,16 @@ function Scene({ p, flip, onScreens }) {
               viewport={{ once: true, margin: '0px 0px -18% 0px' }}
               transition={{ duration: 1.3, ease: EASE }}
             >
-              <span className="relative block aspect-[16/9] overflow-hidden">
-                <motion.img
-                  src={p.images[0]}
-                  alt={`${p.name} screenshot`}
-                  width="1280"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                  draggable={false}
-                  style={{ y: reduce ? 0 : imgY }}
-                  className="absolute left-0 top-0 h-[112%] w-full object-cover object-top"
-                />
-              </span>
+              <img
+                src={p.images[0]}
+                alt={`${p.name} screenshot`}
+                width="1600"
+                height="1000"
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                className="block h-auto w-full"
+              />
             </motion.span>
           </motion.button>
         </div>
@@ -129,11 +126,11 @@ function Scene({ p, flip, onScreens }) {
 function ConceptCard({ p, onScreens, i }) {
   return (
     <article className="flex w-[82vw] max-w-[620px] flex-none snap-center flex-col sm:w-[62vw] lg:w-[40vw]" style={{ '--c': LAYERS[i % LAYERS.length].color }}>
-      <button type="button" onClick={onScreens} aria-label={`Open ${p.name} screenshots`} className="frame group block w-full cursor-zoom-in">
+      <button type="button" onClick={onScreens} aria-label={`Open ${p.name} screenshots`} className="frame block w-full cursor-zoom-in">
         <span className="frame-bar" aria-hidden="true"><i /><i /><i /></span>
         <span className="block overflow-hidden">
           <img src={p.thumb} alt={`${p.name} screenshot`} width="960" height="600" loading="lazy" decoding="async" draggable={false}
-            className="block aspect-[16/10] w-full object-cover object-top transition-transform duration-[1200ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.06]" />
+            className="block h-auto w-full" />
         </span>
       </button>
       <div className="mt-6 flex items-baseline justify-between gap-4">

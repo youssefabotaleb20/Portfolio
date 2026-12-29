@@ -39,7 +39,7 @@ Content is plain JavaScript objects in `src/data/`. Components import them and r
 
 - **Scroll-linked motion** uses Framer Motion's `useScroll` and `useTransform`. These write straight to the element's `transform` and `opacity` outside React's render cycle, so scrolling causes no React re-renders.
 - **The stack** is five absolutely positioned `div`s inside a CSS 3D rig (`perspective`, `preserve-3d`). Scroll progress changes each plate's `translateZ`; pointer position feeds a spring that tilts the rig.
-- **Project scenes** have three depths: an outlined name that drifts sideways, a framed screenshot that swings flat as it reaches the middle of the screen while the image pans inside the frame, and text that rises.
+- **Project scenes** have three depths: an outlined name that drifts sideways, a framed screenshot that swings flat as it reaches the middle of the screen, and text that rises. Screenshots are 1600x1000 and thumbnails 960x600 (16:10); every frame takes that shape, so nothing is cropped.
 - **The concept gallery** is a tall wrapper with a sticky full-height child on desktop; vertical scroll progress maps to a horizontal `translateX`. With reduced motion on desktop it is a native scroll-snap carousel instead. Phones never see it (see below).
 - **Entrances** play once, when a block scrolls into view.
 
